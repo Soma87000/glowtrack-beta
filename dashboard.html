@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowTrack - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 48px;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .refresh-btn {
+            background: #fff;
+            color: #667eea;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.2s;
+        }
+        .refresh-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 GlowTrack Dashboard</h1>
+        
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Visites de la page</div>
+                <div class="stat-number" id="pageViews">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Clics "Je commence"</div>
+                <div class="stat-number" id="clickStart">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Étape 1 complétée</div>
+                <div class="stat-number" id="step1">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Étape 2 complétée</div>
+                <div class="stat-number" id="step2">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Formulaires soumis</div>
+                <div class="stat-number" id="submitted">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Total inscriptions</div>
+                <div class="stat-number" id="inscriptions">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Taux de clic</div>
+                <div class="stat-number" id="conversionStart">-</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Taux de complétion</div>
+                <div class="stat-number" id="conversionComplete">-</div>
+            </div>
+        </div>
+        
+        <button class="refresh-btn" onclick="loadStats()">🔄 Actualiser</button>
+    </div>
+    
+    <script>
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                document.getElementById('pageViews').textContent = stats.total_page_views;
+                document.getElementById('clickStart').textContent = stats.total_click_start;
+                document.getElementById('step1').textContent = stats.total_complete_step1;
+                document.getElementById('step2').textContent = stats.total_complete_step2;
+                document.getElementById('submitted').textContent = stats.total_form_submitted;
+                document.getElementById('inscriptions').textContent = stats.total_inscriptions;
+                document.getElementById('conversionStart').textContent = stats.conversion_rate_start;
+                document.getElementById('conversionComplete').textContent = stats.conversion_rate_complete;
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+        
+        loadStats();
+        setInterval(loadStats, 5000);
+    </script>
+</body>
+</html>

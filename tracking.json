@@ -1,0 +1,58 @@
+[
+  {
+    "event": "page_view",
+    "timestamp": "2026-05-25T16:22:58.552Z",
+    "date": "25/05/2026 18:22:58"
+  },
+  {
+    "event": "page_view",
+    "timestamp": "2026-05-25T16:22:58.830Z",
+    "date": "25/05/2026 18:22:58"
+  },
+  {
+    "event": "click_start_button",
+    "timestamp": "2026-05-25T16:22:59.995Z",
+    "date": "25/05/2026 18:22:59"
+  },
+  {
+    "event": "complete_step1",
+    "timestamp": "2026-05-25T16:23:04.638Z",
+    "date": "25/05/2026 18:23:04",
+    "prenom": "efe"
+  },
+  {
+    "event": "page_view",
+    "timestamp": "2026-05-25T16:23:07.599Z",
+    "date": "25/05/2026 18:23:07"
+  },
+  {
+    "event": "page_view",
+    "timestamp": "2026-05-25T16:23:07.893Z",
+    "date": "25/05/2026 18:23:07"
+  },
+  {
+    "event": "click_start_button",
+    "timestamp": "2026-05-25T16:23:08.530Z",
+    "date": "25/05/2026 18:23:08"
+  },
+  {
+    "event": "complete_step1",
+    "timestamp": "2026-05-25T16:23:09.861Z",
+    "date": "25/05/2026 18:23:09",
+    "prenom": "htt"
+  },
+  {
+    "event": "complete_step2",
+    "timestamp": "2026-05-25T18:01:44.403Z",
+    "date": "25/05/2026 20:01:44",
+    "age": "21"
+  },
+  {
+    "event": "form_submitted",
+    "timestamp": "2026-05-25T18:02:10.658Z",
+    "date": "25/05/2026 20:02:10",
+    "prenom": "htt",
+    "age": "21",
+    "email": "jfefe@gmail.com"
+  }
+]
